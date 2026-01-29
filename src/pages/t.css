@@ -1,0 +1,64 @@
+/* Kali Terminal Scrollbar */
+.terminal-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+/* Scrollbar Track (background area) */
+.terminal-scrollbar::-webkit-scrollbar-track {
+  background: #1A1B26; /* match terminal bg */
+}
+
+/* Scrollbar Thumb (the draggable part) */
+.terminal-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #1A1B26; /* subtle thumb */
+  border-radius: 6px;
+  border: 1px solid #1A1B26; /* adds depth like terminal */
+}
+
+/* Hover effect (slightly brighter, but still subtle) */
+.terminal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #1A1B26;
+}
+
+/* Optional: smoother look on Firefox */
+.terminal-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #2d2d3a #0f0f17;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* curser */
+/* Add this to your global CSS */
+.terminal-input {
+  caret-color: transparent; /* Hide real caret */
+  position: relative;
+}
+
+.terminal-input::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 1.2em;
+  background-color: #00ffff; /* cyan block */
+  left: calc(var(--caret-position, 0) * 0.62ch);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

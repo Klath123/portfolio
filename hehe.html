@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crop Market Prices</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 p-6">
+
+  <div class="max-w-6xl mx-auto bg-white shadow-lg rounded-lg">
+
+    <!-- Header -->
+    <div class="p-6 border-b">
+      <h1 class="text-xl font-semibold text-slate-800">
+        Crop Market Prices
+      </h1>
+      <p class="text-sm text-slate-500">
+        Daily crop prices by zone and centre
+      </p>
+    </div>
+
+    <!-- Table -->
+    <div class="p-6 overflow-x-auto">
+      <table class="min-w-full border rounded-lg overflow-hidden">
+        <thead class="bg-slate-100">
+          <tr id="table-head"></tr>
+        </thead>
+        <tbody id="table-body" class="divide-y"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const apiResponse = {
+      fields: [
+        { id: "a", label: "Date", type: "string" },
+        { id: "b", label: "Zone", type: "string" },
+        { id: "c", label: "Centre", type: "string" },
+        { id: "d", label: "Price", type: "string" },
+      ],
+      data: [
+        ["06-01-22","1","HISAR","525"],
+        ["06-01-22","1","KARNAL","550"],
+        ["06-01-22","1","SHIMLA","725"],
+        ["07-01-22","1","AMBALA","540"],
+        ["07-01-22","1","ROHTAK","515"],
+        ["07-01-22","1","PANIPAT","530"],
+        ["08-01-22","2","DELHI","600"],
+        ["08-01-22","2","GURGAON","585"],
+        ["08-01-22","2","FARIDABAD","570"],
+        ["09-01-22","2","NOIDA","590"],
+        ["09-01-22","2","GHAZIABAD","580"],
+        ["10-01-22","3","JAIPUR","610"],
+        ["10-01-22","3","ALWAR","595"],
+        ["10-01-22","3","SIKAR","605"],
+        ["11-01-22","3","AJMER","620"],
+        ["11-01-22","3","KOTA","630"],
+        ["12-01-22","4","BHOPAL","640"],
+        ["12-01-22","4","INDORE","650"],
+        ["12-01-22","4","UJJAIN","635"],
+        ["13-01-22","4","GWALIOR","625"],
+        ["13-01-22","4","JABALPUR","660"],
+        ["14-01-22","5","LUCKNOW","670"],
+        ["14-01-22","5","KANPUR","665"],
+        ["14-01-22","5","AGRA","680"],
+        ["15-01-22","5","MEERUT","655"],
+        ["15-01-22","5","ALIGARH","645"],
+        ["16-01-22","6","PATNA","690"],
+        ["16-01-22","6","GAYA","675"],
+        ["16-01-22","6","MUZAFFARPUR","685"],
+        ["17-01-22","6","BHAGALPUR","700"],
+        ["17-01-22","6","DARBHANGA","695"],
+        ["18-01-22","7","KOLKATA","720"],
+        ["18-01-22","7","HOWRAH","710"],
+        ["18-01-22","7","DURGAPUR","705"],
+        ["19-01-22","7","ASANSOL","715"],
+        ["19-01-22","7","SILIGURI","725"],
+        ["20-01-22","8","MUMBAI","750"],
+        ["20-01-22","8","PUNE","740"],
+        ["20-01-22","8","NASHIK","730"],
+        ["21-01-22","8","AURANGABAD","735"],
+        ["21-01-22","8","NAGPUR","745"],
+        ["22-01-22","9","HYDERABAD","760"],
+        ["22-01-22","9","WARANGAL","755"],
+        ["22-01-22","9","KARIMNAGAR","750"],
+        ["23-01-22","9","NALGONDA","745"],
+        ["23-01-22","9","KHAMMAM","765"],
+      ],
+    };
+
+    const headRow = document.getElementById("table-head");
+    const body = document.getElementById("table-body");
+
+    // Render table header
+    apiResponse.fields.forEach(field => {
+      const th = document.createElement("th");
+      th.className = "px-4 py-3 text-left font-semibold text-slate-700";
+      th.textContent = field.label;
+      headRow.appendChild(th);
+    });
+
+    // Render table rows
+    apiResponse.data.forEach(row => {
+      const tr = document.createElement("tr");
+      tr.className = "hover:bg-slate-50 transition";
+
+      row.forEach((cell, index) => {
+        const td = document.createElement("td");
+        td.className =
+          apiResponse.fields[index].label === "Price"
+            ? "px-4 py-2 font-medium text-emerald-600"
+            : "px-4 py-2 text-slate-700";
+        td.textContent = cell;
+        tr.appendChild(td);
+      });
+
+      body.appendChild(tr);
+    });
+  </script>
+
+</body>
+</html>
